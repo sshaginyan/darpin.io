@@ -1,0 +1,29 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <p>&copy; {year} Darpin. All rights reserved.</p>
+    <p class="fine">
+      Nothing on this site contains classified or controlled unclassified
+      information.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--navy-700);
+    padding: 2.5rem 0;
+    color: var(--steel-300);
+    font-size: 0.9rem;
+  }
+  p {
+    margin: 0 0 0.25rem;
+  }
+  .fine {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+</style>

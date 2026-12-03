@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Contact | Darpin" description="Contact Darpin about teaming, subcontracting, and opportunities.">
+  <section>
+    <div class="container narrow">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk.</h1>
+      <p>
+        For teaming, subcontracting, or capability briefings, reach out at
+        <a href="mailto:contact@darpin.io">contact@darpin.io</a>.
+      </p>
+      <p class="note">
+        Please do not send classified or export-controlled information through
+        this website or by email.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 70ch;
+  }
+  .note {
+    color: var(--steel-300);
+    font-size: 0.9rem;
+  }
+</style>

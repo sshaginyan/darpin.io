@@ -1,0 +1,127 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const capabilities = [
+  {
+    title: "Systems Engineering",
+    body: "Requirements, architecture, integration, and test support across the full program lifecycle.",
+  },
+  {
+    title: "Cybersecurity",
+    body: "RMF support, continuous monitoring, and secure design aligned to DoD and NIST standards.",
+  },
+  {
+    title: "Software & Data",
+    body: "Mission-ready software development, analytics, and modernization for government environments.",
+  },
+  {
+    title: "Program Management",
+    body: "Disciplined cost, schedule, and risk management to keep critical programs on track.",
+  },
+];
+
+const credentials = [
+  { label: "CAGE Code", value: "Pending" },
+  { label: "UEI", value: "Pending" },
+  { label: "Primary NAICS", value: "541330 / 541512" },
+  { label: "Facility Clearance", value: "To be determined" },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Defense &amp; Government Contracting</p>
+      <h1>Mission-focused solutions for those who defend.</h1>
+      <p class="lede">
+        Darpin delivers engineering, technology, and program support to U.S.
+        defense and government customers, with integrity, speed, and
+        accountability.
+      </p>
+      <p class="actions">
+        <a class="btn" href="/contact">Work With Us</a>
+        <a class="btn secondary" href="#capabilities">Our Capabilities</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="container">
+      <p class="eyebrow">Capabilities</p>
+      <h2>What we do</h2>
+      <div class="grid">
+        {
+          capabilities.map((c) => (
+            <article class="card">
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h2>Built on trust and delivery</h2>
+      <p class="narrow">
+        We are a defense contractor focused on solving hard problems for the
+        warfighter and the agencies that support them. Replace this paragraph
+        with your company story, leadership, and differentiators.
+      </p>
+    </div>
+  </section>
+
+  <section id="contracts">
+    <div class="container">
+      <p class="eyebrow">Contracting Info</p>
+      <h2>Contract vehicles &amp; credentials</h2>
+      <div class="grid">
+        {
+          credentials.map((c) => (
+            <div class="card">
+              <p class="label">{c.label}</p>
+              <h3>{c.value}</h3>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 8rem 0 6rem;
+    background:
+      radial-gradient(ellipse at top right, rgba(201, 162, 39, 0.12), transparent 55%),
+      linear-gradient(180deg, var(--navy-800), var(--navy-900));
+  }
+  .lede {
+    max-width: 60ch;
+    font-size: 1.15rem;
+    color: var(--steel-300);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .alt {
+    background: var(--navy-800);
+  }
+  .narrow {
+    max-width: 70ch;
+    color: var(--steel-300);
+  }
+  .label {
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold) !important;
+  }
+</style>
