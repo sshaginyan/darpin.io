@@ -1,29 +1,175 @@
 ---
+import BrandMark from "./graphics/BrandMark.astro";
+import { company, footerNavigation } from "../data/site";
+
 const year = new Date().getFullYear();
 ---
 
-<footer>
+<footer class="site-footer">
   <div class="container">
-    <p>&copy; {year} Darpin. All rights reserved.</p>
-    <p class="fine">
-      Nothing on this site contains classified or controlled unclassified
-      information.
-    </p>
+    <div class="top">
+      <div class="identity">
+        <a href="/" class="brand" aria-label={`${company.name} home`}>
+          <BrandMark size={34} />
+          <span class="wordmark">DARPIN</span>
+        </a>
+        <p class="blurb">
+          Engineering for defense, intelligence, and federal government environments.
+        </p>
+        <p class="etymology">
+          <span class="mono">DARPIN</span> &middot; from the Armenian for <em>blacksmith</em>: one
+          who shapes durable things with precision.
+        </p>
+      </div>
+
+      {
+        footerNavigation.map((group) => (
+          <nav aria-label={group.heading}>
+            <h2 class="group-title">{group.heading}</h2>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+
+      <div>
+        <h2 class="group-title">Contact</h2>
+        {
+          company.email ? (
+            <p>
+              <a class="email" href={`mailto:${company.email}`}>
+                {company.email}
+              </a>
+            </p>
+          ) : (
+            <p>
+              <a class="email" href="/contact">
+                Contact us
+              </a>
+            </p>
+          )
+        }
+        {company.location && <p class="muted">{company.location}</p>}
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>&copy; {year} {company.name}. All rights reserved.</p>
+      <p class="notice">
+        This website is for general information. Do not submit classified information, controlled
+        unclassified information (CUI), export-controlled data, or other sensitive government
+        information through this site or by unencrypted email.
+      </p>
+    </div>
   </div>
 </footer>
 
 <style>
-  footer {
-    border-top: 1px solid var(--navy-700);
-    padding: 2.5rem 0;
-    color: var(--steel-300);
-    font-size: 0.9rem;
+  .site-footer {
+    background: var(--ink-950);
+    color: var(--text-on-dark-muted);
+    border-top: 1px solid var(--rule-dark);
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+    font-size: 0.92rem;
   }
-  p {
-    margin: 0 0 0.25rem;
+  .top {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
   }
-  .fine {
+  @media (min-width: 700px) {
+    .top {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .identity {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1000px) {
+    .top {
+      grid-template-columns: 1.6fr 1.3fr 1fr 1fr;
+    }
+    .identity {
+      grid-column: auto;
+    }
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-on-dark);
+  }
+  .wordmark {
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    font-size: 1.05rem;
+  }
+  .blurb {
+    margin-top: 1.25rem;
+    max-width: 34ch;
+  }
+  .etymology {
+    margin-top: 1rem;
+    max-width: 38ch;
+    font-size: 0.82rem;
+    color: var(--graphite-500);
+    color: #7b8591;
+  }
+  .etymology .mono {
+    letter-spacing: 0.1em;
+    color: var(--bronze-300);
+  }
+
+  .group-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li + li {
+    margin-top: 0.6rem;
+  }
+  a {
+    text-decoration: none;
+    color: var(--text-on-dark-muted);
+    transition: color 140ms ease;
+  }
+  a:hover {
+    color: var(--text-on-dark);
+  }
+  .email {
+    color: var(--text-on-dark);
+    border-bottom: 1px solid var(--rule-dark-strong);
+  }
+  .muted {
+    margin-top: 0.5rem;
+  }
+
+  .bottom {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-dark);
+    display: grid;
+    gap: 0.75rem;
     font-size: 0.8rem;
-    opacity: 0.8;
+    color: #7b8591;
+  }
+  .notice {
+    max-width: 90ch;
   }
 </style>

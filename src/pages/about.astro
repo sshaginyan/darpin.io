@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import BrandMark from "../components/graphics/BrandMark.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { principles } from "../data/site";
+---
+
+<BaseLayout
+  title="About"
+  description="Darpin is an engineering-driven technology company focused on modernizing defense and federal infrastructure through open standards, automation, and security-conscious design."
+>
+  <PageHero
+    eyebrow="About Darpin"
+    title="An engineering company, built around craft."
+    lede="Darpin is an emerging, independent technology company. We design and build the data, platform, and software foundations that defense and federal missions rely on."
+  />
+
+  <!-- Mission -->
+  <section class="section on-light">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Mission</p>
+        <h2 class="h2">Make mission-critical systems easier to build, assure, and sustain.</h2>
+      </div>
+      <div class="prose stack">
+        <p>
+          Government technology programs carry long lifetimes and high consequences. The systems that
+          serve them are most valuable when they are interoperable, observable, secure by design, and
+          straightforward to change.
+        </p>
+        <p>
+          Our mission is to bring disciplined, modern engineering practice to those programs: open
+          standards, automation, reproducible environments, and clear technical accountability, so
+          the people who depend on these systems can trust them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Name -->
+  <section class="section on-navy name">
+    <div class="container split split--even">
+      <div class="mark" aria-hidden="true">
+        <BrandMark size={140} />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">The name</p>
+        <h2 class="h2">Darpin: the one who shapes metal.</h2>
+        <p class="prose">
+          <em>Darpin</em> is an Armenian word for blacksmith. It reflects how we think about the
+          work: patient craft, an understanding of the material, and a preference for things that
+          are built to last and withstand repeated use.
+        </p>
+        <p class="prose">
+          Our mark is an abstract anvil with a single point of impact. The standard is precision.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="section on-dark">
+    <div class="container">
+      <div class="split">
+        <div class="stack">
+          <p class="eyebrow">Engineering philosophy</p>
+          <h2 class="h2">Principles we hold ourselves to.</h2>
+          <p class="prose">
+            These describe how we intend to work. They are commitments, not claims about past
+            programs.
+          </p>
+        </div>
+        <ol class="principles">
+          {
+            principles.map((p, i) => (
+              <li>
+                <span class="mono num">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 class="h3">{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="section on-graphite">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Technical leadership</p>
+        <h2 class="h2">Led by engineers.</h2>
+      </div>
+      <div class="prose stack">
+        <p>
+          Darpin is led by a hands-on engineer, and technical decisions are made by people who build
+          and operate systems. We are deliberately transparent about our stage: we are a young
+          company, and we would rather earn confidence through the quality of our work than imply a
+          history we do not have.
+        </p>
+        <p>
+          Leadership biographies will be published here as the company grows and as the information
+          can be shared appropriately.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Talk with the engineers."
+    body="If your program could use focused technical depth, we would like to hear about it."
+    secondary={{ label: "Contracting information", href: "/contracting" }}
+  />
+</BaseLayout>
+
+<style>
+  .mark {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    color: var(--text-on-dark);
+    border: 1px solid var(--rule-dark);
+    background:
+      linear-gradient(var(--rule-dark) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, var(--rule-dark) 1px, transparent 1px) 0 0 / 40px 40px;
+  }
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+  .principles li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .principles .num {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--bronze-300);
+    padding-top: 0.35rem;
+  }
+  .principles p {
+    margin-top: 0.4rem;
+    color: var(--text-on-dark-muted);
+    max-width: 52ch;
+  }
+</style>

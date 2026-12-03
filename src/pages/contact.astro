@@ -1,30 +1,108 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { company } from "../data/site";
+
+const subject = encodeURIComponent("Inquiry from darpin.io");
+const mailto = company.email ? `mailto:${company.email}?subject=${subject}` : null;
 ---
 
-<BaseLayout title="Contact | Darpin" description="Contact Darpin about teaming, subcontracting, and opportunities.">
-  <section>
-    <div class="container narrow">
-      <p class="eyebrow">Contact</p>
-      <h1>Let's talk.</h1>
-      <p>
-        For teaming, subcontracting, or capability briefings, reach out at
-        <a href="mailto:contact@darpin.io">contact@darpin.io</a>.
-      </p>
-      <p class="note">
-        Please do not send classified or export-controlled information through
-        this website or by email.
-      </p>
+<BaseLayout
+  title="Contact"
+  description="Contact Darpin about teaming, subcontracting, or a technical conversation. Please do not send classified or controlled information."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Start a conversation."
+    lede="We welcome inquiries about teaming, subcontracting, and technical collaboration. A short, specific message is the best way to begin."
+  />
+
+  <section class="section on-light">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Reach us</p>
+        {
+          mailto ? (
+            <>
+              <p class="h2">
+                <a class="email" href={mailto}>
+                  {company.email}
+                </a>
+              </p>
+              <p class="prose">
+                We read every message and reply to credible inquiries. Include your organization, the
+                nature of the opportunity, and the technical area involved.
+              </p>
+            </>
+          ) : (
+            <p class="prose">Contact details will be published shortly.</p>
+          )
+        }
+        {company.location && <p class="prose">{company.location}</p>}
+      </div>
+
+      <div class="stack">
+        <aside class="warning" aria-labelledby="sensitive-heading">
+          <h2 id="sensitive-heading" class="h3">Do not send sensitive information</h2>
+          <p>
+            This website and email address are not approved for classified information, controlled
+            unclassified information (CUI), export-controlled technical data (ITAR/EAR), proprietary
+            source-selection information, or other sensitive government data.
+          </p>
+          <p>
+            Please keep first contact general. If a conversation requires sensitive material, we will
+            agree on an appropriate, approved channel first.
+          </p>
+        </aside>
+
+        <div class="topics">
+          <h2 class="eyebrow">Useful topics</h2>
+          <ul>
+            <li>Teaming or subcontracting on an upcoming proposal</li>
+            <li>A technical problem in data, platform, software, security, or analytics</li>
+            <li>Partnership or integration opportunities</li>
+            <li>Requests for company information for vendor evaluation</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .narrow {
-    max-width: 70ch;
+  .email {
+    text-decoration: none;
+    border-bottom: 1px solid var(--bronze-700);
+    word-break: break-word;
   }
-  .note {
-    color: var(--steel-300);
-    font-size: 0.9rem;
+  .email:hover {
+    color: var(--bronze-700);
+  }
+  .warning {
+    padding: 1.75rem;
+    border: 1px solid var(--rule-light-strong);
+    border-left: 3px solid var(--bronze-500);
+    background: var(--paper-100);
+    display: grid;
+    gap: 0.9rem;
+    color: var(--text-on-light-muted);
+  }
+  .warning .h3 {
+    color: var(--text-on-light);
+  }
+  .topics {
+    display: grid;
+    gap: 1rem;
+  }
+  .topics ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-light-strong);
+  }
+  .topics li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule-light);
+    color: var(--text-on-light-muted);
   }
 </style>

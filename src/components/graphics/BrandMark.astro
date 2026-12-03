@@ -1,0 +1,37 @@
+---
+/**
+ * Darpin brand mark.
+ * An abstract anvil built from a flat working face on a stepped base, with a
+ * single bronze strike-point above it. Geometric, no weapons or shields.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+  title?: string;
+}
+const { size = 32, class: className, title } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+  aria-label={title}
+>
+  {title && <title>{title}</title>}
+  <!-- working face -->
+  <path d="M6 18h30l6 4.5H6V18Z" fill="currentColor"></path>
+  <!-- waist -->
+  <path d="M15 22.5h14l-2.5 8h-9l-2.5-8Z" fill="currentColor"></path>
+  <!-- stepped base -->
+  <path d="M11 30.5h26V36H11v-5.5Z" fill="currentColor"></path>
+  <path d="M8 36h32v4H8v-4Z" fill="currentColor"></path>
+  <!-- strike point -->
+  <path d="M24 5v8" stroke="var(--bronze-400)" stroke-width="2.5" stroke-linecap="square"></path>
+  <path d="M19 9h10" stroke="var(--bronze-400)" stroke-width="2.5" stroke-linecap="square"></path>
+</svg>

@@ -3,6 +3,8 @@ dist/
 .astro/
 .wrangler/
 .npm-cache/
+.wrangler-dryrun/
+shots/
 .dev.vars
 .env
 .env.*

@@ -1,0 +1,173 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { capabilities, type Capability } from "../../data/site";
+
+export function getStaticPaths() {
+  return capabilities.map((capability, i) => ({
+    params: { slug: capability.slug },
+    props: {
+      capability,
+      next: capabilities[(i + 1) % capabilities.length],
+    },
+  }));
+}
+
+interface Props {
+  capability: Capability;
+  next: Capability;
+}
+const { capability: c, next: n } = Astro.props;
+---
+
+<BaseLayout title={c.title} description={c.summary}>
+  <PageHero
+    eyebrow={`Capability ${c.index}`}
+    title={c.title}
+    lede={c.summary}
+    trail={[{ label: "Capabilities", href: "/capabilities" }, { label: c.short }]}
+  />
+
+  <!-- Problem -->
+  <section class="section on-light">
+    <div class="container split">
+      <p class="eyebrow">The problem</p>
+      <p class="h2 problem">{c.problem}</p>
+    </div>
+  </section>
+
+  <!-- Offerings -->
+  <section class="section on-dark">
+    <div class="container">
+      <SectionHeading eyebrow="What we build" title="Proposed service offerings." />
+      <ul class="offerings">
+        {
+          c.offerings.map((o) => (
+            <li>
+              <h3 class="h3">{o.title}</h3>
+              <p>{o.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Outcomes + practices -->
+  <section class="section on-graphite">
+    <div class="container split split--even">
+      <div class="stack">
+        <p class="eyebrow">Intended outcomes</p>
+        <ul class="checks">
+          {c.outcomes.map((o) => <li>{o}</li>)}
+        </ul>
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Engineering practices</p>
+        <ul class="checks">
+          {c.practices.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next -->
+  <section class="next on-light">
+    <div class="container">
+      <a class="next-link" href={`/capabilities/${n.slug}`}>
+        <span class="mono">Next capability</span>
+        <span class="h2">{n.title}</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Discuss a requirement in this area."
+    body="Reach out about teaming, subcontracting, or a technical conversation."
+    secondary={{ label: "All capabilities", href: "/capabilities" }}
+  />
+</BaseLayout>
+
+<style>
+  .problem {
+    max-width: 30ch;
+    color: var(--text-on-light);
+  }
+  .offerings {
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+  .offerings li {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .offerings p {
+    margin-top: 0.6rem;
+    color: var(--text-on-dark-muted);
+    max-width: 50ch;
+  }
+  @media (min-width: 800px) {
+    .offerings {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+  .checks li {
+    position: relative;
+    padding: 1.1rem 0 1.1rem 1.75rem;
+    border-bottom: 1px solid var(--rule-dark);
+    color: var(--text-on-dark);
+  }
+  .checks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.65rem;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--bronze-400);
+  }
+
+  .next {
+    border-top: 1px solid var(--rule-light);
+  }
+  .next-link {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    text-decoration: none;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .next-link .mono {
+    grid-column: 1 / -1;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-700);
+  }
+  .next-link .arrow {
+    font-size: 2rem;
+    transition: transform 160ms ease;
+  }
+  .next-link:hover .arrow {
+    transform: translateX(6px);
+  }
+</style>

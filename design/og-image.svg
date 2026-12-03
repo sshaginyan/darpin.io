@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0a0c0f"/>
+  <defs>
+    <pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" stroke="#e9e7e2" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g stroke="#e9e7e2" stroke-opacity="0.3">
+    <line x1="780" y1="170" x2="900" y2="300"/>
+    <line x1="780" y1="430" x2="900" y2="300"/>
+    <line x1="900" y1="300" x2="1060" y2="300"/>
+    <line x1="660" y1="300" x2="780" y2="170"/>
+    <line x1="660" y1="300" x2="780" y2="430"/>
+  </g>
+  <g fill="#e9e7e2" fill-opacity="0.85">
+    <circle cx="660" cy="300" r="7"/><circle cx="780" cy="170" r="6"/><circle cx="780" cy="430" r="6"/><circle cx="900" cy="300" r="8"/>
+  </g>
+  <circle cx="1060" cy="300" r="11" fill="#c8844d"/>
+  <g transform="translate(80 80) scale(1.5)">
+    <path d="M6 18h30l6 4.5H6V18Z" fill="#e9e7e2"/>
+    <path d="M15 22.5h14l-2.5 8h-9l-2.5-8Z" fill="#e9e7e2"/>
+    <path d="M11 30.5h26V36H11v-5.5Z" fill="#e9e7e2"/>
+    <path d="M8 36h32v4H8v-4Z" fill="#e9e7e2"/>
+    <path d="M24 5v8" stroke="#c8844d" stroke-width="2.5"/>
+    <path d="M19 9h10" stroke="#c8844d" stroke-width="2.5"/>
+  </g>
+  <text x="170" y="128" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="9" fill="#e9e7e2">DARPIN</text>
+  <text x="80" y="400" font-family="Inter, Helvetica, Arial, sans-serif" font-size="84" font-weight="400" letter-spacing="-2.5" fill="#e9e7e2">Engineering for</text>
+  <text x="80" y="492" font-family="Inter, Helvetica, Arial, sans-serif" font-size="84" font-weight="400" letter-spacing="-2.5" fill="#e9e7e2">the Mission.</text>
+  <text x="80" y="570" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" letter-spacing="1" fill="#9aa3ae">Defense &amp; federal technology engineering</text>
+</svg>

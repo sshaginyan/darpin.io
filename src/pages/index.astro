@@ -1,127 +1,392 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSchematic from "../components/graphics/HeroSchematic.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { capabilities, missionAreas, principles } from "../data/site";
 
-const capabilities = [
-  {
-    title: "Systems Engineering",
-    body: "Requirements, architecture, integration, and test support across the full program lifecycle.",
-  },
-  {
-    title: "Cybersecurity",
-    body: "RMF support, continuous monitoring, and secure design aligned to DoD and NIST standards.",
-  },
-  {
-    title: "Software & Data",
-    body: "Mission-ready software development, analytics, and modernization for government environments.",
-  },
-  {
-    title: "Program Management",
-    body: "Disciplined cost, schedule, and risk management to keep critical programs on track.",
-  },
-];
-
-const credentials = [
-  { label: "CAGE Code", value: "Pending" },
-  { label: "UEI", value: "Pending" },
-  { label: "Primary NAICS", value: "541330 / 541512" },
-  { label: "Facility Clearance", value: "To be determined" },
-];
+const featuredPrinciples = principles.slice(0, 6);
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="container">
-      <p class="eyebrow">Defense &amp; Government Contracting</p>
-      <h1>Mission-focused solutions for those who defend.</h1>
+  <!-- HERO -->
+  <section class="hero on-dark">
+    <div class="hero-art" aria-hidden="true">
+      <HeroSchematic />
+    </div>
+    <div class="container hero-inner">
+      <p class="eyebrow">Defense &amp; Federal Technology</p>
+      <h1 class="display">Engineering for<br />the Mission.</h1>
       <p class="lede">
-        Darpin delivers engineering, technology, and program support to U.S.
-        defense and government customers, with integrity, speed, and
-        accountability.
+        Darpin builds secure, resilient, and modern technology solutions for defense, intelligence,
+        and federal government environments.
       </p>
-      <p class="actions">
-        <a class="btn" href="/contact">Work With Us</a>
-        <a class="btn secondary" href="#capabilities">Our Capabilities</a>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="/capabilities">
+          Explore Our Capabilities <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn--ghost" href="/contact">Partner With Us</a>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="container strip-inner">
+        <p><span class="mono">01</span> Data &amp; Intelligence</p>
+        <p><span class="mono">02</span> Cloud &amp; Platform</p>
+        <p><span class="mono">03</span> Software &amp; Systems</p>
+        <p><span class="mono">04</span> DevSecOps &amp; Resilience</p>
+        <p><span class="mono">05</span> AI &amp; Analytics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION STATEMENT (light, Anduril "Our Mission" pattern) -->
+  <section class="section on-light statement">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Our Mission</p>
+        <h2 class="h1">Modernizing the infrastructure that national security depends on.</h2>
+      </div>
+      <div class="stack statement-copy">
+        <p class="lede">
+          Many of the systems that support defense and federal missions were built under different
+          constraints than the ones they now operate in. They are hard to integrate, hard to secure,
+          and expensive to change.
+        </p>
+        <p class="prose">
+          Darpin is an engineering company focused on that problem. We design and build data
+          platforms, cloud and edge infrastructure, mission-support software, and secure delivery
+          pipelines, using open standards and automation so the systems we deliver are easier to
+          operate, assure, and sustain.
+        </p>
+        <p>
+          <a class="link-arrow" href="/about">
+            About Darpin <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES INDEX -->
+  <section class="section on-dark">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Capabilities"
+        title="Five engineering disciplines, one integrated approach."
+        lede="Our offerings are organized around the technical disciplines mission systems depend on. Each is described by the problem it addresses and the practices we apply."
+      />
+
+      <ol class="cap-list">
+        {
+          capabilities.map((c) => (
+            <li>
+              <a class="cap-row" href={`/capabilities/${c.slug}`}>
+                <span class="cap-index mono">{c.index}</span>
+                <span class="cap-title h3">{c.title}</span>
+                <span class="cap-summary">{c.summary}</span>
+                <span class="cap-go" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- MISSION AREAS -->
+  <section class="section on-graphite">
+    <div class="container">
+      <div class="split">
+        <SectionHeading
+          eyebrow="Mission Areas"
+          title="From engineering capability to mission outcome."
+          lede="Technology matters when it improves how a mission is carried out. These are the areas where our disciplines apply most directly."
+        />
+        <div class="mission-grid">
+          {
+            missionAreas.slice(0, 6).map((m) => (
+              <article class="mission">
+                <h3 class="h3">{m.title}</h3>
+                <p>{m.approach}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+      <p class="more">
+        <a class="link-arrow" href="/mission-areas">
+          All mission areas <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </p>
     </div>
   </section>
 
-  <section id="capabilities">
+  <!-- PRINCIPLES (light) -->
+  <section class="section on-light">
     <div class="container">
-      <p class="eyebrow">Capabilities</p>
-      <h2>What we do</h2>
-      <div class="grid">
+      <SectionHeading
+        eyebrow="Engineering Principles"
+        title="How we build."
+        lede="The practices below guide our design and delivery decisions. They are commitments about how we work, not claims about past programs."
+      />
+      <div class="principles">
         {
-          capabilities.map((c) => (
-            <article class="card">
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
+          featuredPrinciples.map((p, i) => (
+            <article>
+              <span class="mono num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="h3">{p.title}</h3>
+              <p>{p.body}</p>
             </article>
           ))
         }
       </div>
-    </div>
-  </section>
-
-  <section id="about" class="alt">
-    <div class="container">
-      <p class="eyebrow">About</p>
-      <h2>Built on trust and delivery</h2>
-      <p class="narrow">
-        We are a defense contractor focused on solving hard problems for the
-        warfighter and the agencies that support them. Replace this paragraph
-        with your company story, leadership, and differentiators.
+      <p class="more">
+        <a class="link-arrow" href="/about">
+          Our engineering philosophy <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </p>
     </div>
   </section>
 
-  <section id="contracts">
-    <div class="container">
-      <p class="eyebrow">Contracting Info</p>
-      <h2>Contract vehicles &amp; credentials</h2>
-      <div class="grid">
-        {
-          credentials.map((c) => (
-            <div class="card">
-              <p class="label">{c.label}</p>
-              <h3>{c.value}</h3>
-            </div>
-          ))
-        }
+  <!-- TEAMING -->
+  <section class="section on-navy">
+    <div class="container split split--even">
+      <div class="stack">
+        <p class="eyebrow">Teaming &amp; Partnerships</p>
+        <h2 class="h2">Open to teaming with primes and mission partners.</h2>
+      </div>
+      <div class="stack">
+        <p class="prose">
+          Darpin is an emerging company. We welcome conversations with prime contractors, program
+          offices, and technology partners about subcontracting and teaming where focused
+          engineering depth adds value to a program.
+        </p>
+        <p class="prose">
+          If you are scoping a requirement in data, cloud and platform, software, DevSecOps, or
+          applied analytics, we would like to hear about it.
+        </p>
+        <p>
+          <a class="link-arrow" href="/contracting">
+            Contracting information <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
       </div>
     </div>
   </section>
+
+  <CtaBand
+    title="Let's discuss your requirement."
+    body="Contact us about teaming, subcontracting, or a technical conversation. Please do not include sensitive or controlled information in your first message."
+    primary={{ label: "Partner With Us", href: "/contact" }}
+    secondary={{ label: "View Capabilities", href: "/capabilities" }}
+  />
 </BaseLayout>
 
 <style>
+  /* ---------- Hero ---------- */
   .hero {
-    padding: 8rem 0 6rem;
-    background:
-      radial-gradient(ellipse at top right, rgba(201, 162, 39, 0.12), transparent 55%),
-      linear-gradient(180deg, var(--navy-800), var(--navy-900));
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule-dark);
   }
-  .lede {
-    max-width: 60ch;
-    font-size: 1.15rem;
-    color: var(--steel-300);
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    opacity: 0.9;
+    pointer-events: none;
   }
-  .actions {
+  .hero-art :global(svg) {
+    width: min(1100px, 120%);
+    height: auto;
+    margin-right: -6%;
+  }
+  @media (max-width: 899px) {
+    .hero-art {
+      opacity: 0.35;
+    }
+    .hero-art :global(svg) {
+      width: 200%;
+      margin-right: -50%;
+    }
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--ink-950) 0%, rgba(10, 12, 15, 0.55) 45%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1.75rem;
+    padding-block: clamp(5rem, 12vw, 10rem) clamp(4rem, 8vw, 7rem);
+    min-height: min(80vh, 760px);
+    align-content: center;
+  }
+  .hero-inner .lede {
+    max-width: 46ch;
+    color: #b9c0c9;
+  }
+  .cta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
   }
-  .alt {
-    background: var(--navy-800);
+  .hero-strip {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--rule-dark);
+    background: rgba(10, 12, 15, 0.7);
   }
-  .narrow {
-    max-width: 70ch;
-    color: var(--steel-300);
+  .strip-inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem 1.5rem;
+    padding-block: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--text-on-dark-muted);
   }
-  .label {
-    margin: 0 0 0.25rem;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--gold) !important;
+  .strip-inner .mono {
+    color: var(--bronze-300);
+    margin-right: 0.5rem;
+    font-size: 0.72rem;
+  }
+  @media (min-width: 900px) {
+    .strip-inner {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  /* ---------- Statement ---------- */
+  .statement .h1 {
+    margin-top: 1.25rem;
+    max-width: 18ch;
+  }
+  .statement-copy {
+    --stack: 1.5rem;
+    align-self: end;
+  }
+
+  /* ---------- Capability index ---------- */
+  .cap-list {
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+  .cap-row {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--rule-dark);
+    text-decoration: none;
+    transition: background-color 160ms ease, padding-inline 160ms ease;
+  }
+  .cap-index {
+    font-size: 0.78rem;
+    color: var(--bronze-300);
+    letter-spacing: 0.1em;
+  }
+  .cap-summary {
+    grid-column: 2 / 3;
+    color: var(--text-on-dark-muted);
+    max-width: 60ch;
+  }
+  .cap-go {
+    grid-row: 1 / 3;
+    grid-column: 3;
+    align-self: center;
+    font-size: 1.4rem;
+    color: var(--text-on-dark-muted);
+    transition: transform 160ms ease, color 160ms ease;
+  }
+  .cap-row:hover {
+    background: rgba(233, 231, 226, 0.03);
+    padding-inline: 1rem;
+  }
+  .cap-row:hover .cap-go {
+    transform: translateX(4px);
+    color: var(--bronze-300);
+  }
+  @media (min-width: 900px) {
+    .cap-row {
+      grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+      align-items: center;
+    }
+    .cap-summary {
+      grid-column: 3;
+    }
+    .cap-go {
+      grid-row: auto;
+      grid-column: 4;
+    }
+  }
+
+  /* ---------- Mission areas ---------- */
+  .mission-grid {
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+  .mission {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .mission p {
+    margin-top: 0.6rem;
+    color: var(--text-on-dark-muted);
+    max-width: 52ch;
+  }
+  @media (min-width: 700px) {
+    .mission-grid {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 2.5rem;
+    }
+  }
+  .more {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* ---------- Principles ---------- */
+  .principles {
+    display: grid;
+    gap: 2.5rem 2.5rem;
+    grid-template-columns: 1fr;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule-light-strong);
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+  .principles article {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+  }
+  .principles .num {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--bronze-700);
+  }
+  .principles p {
+    color: var(--text-on-light-muted);
+    max-width: 42ch;
+  }
+  @media (min-width: 700px) {
+    .principles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>

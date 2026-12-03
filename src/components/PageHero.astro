@@ -1,0 +1,85 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  /** Small breadcrumb-like trail shown above the eyebrow. */
+  trail?: { label: string; href?: string }[];
+}
+const { eyebrow, title, lede, trail } = Astro.props;
+---
+
+<section class="page-hero on-dark grid-bg-fade">
+  <div class="container inner">
+    {
+      trail && (
+        <nav class="trail" aria-label="Breadcrumb">
+          <ol>
+            {trail.map((t) => (
+              <li>{t.href ? <a href={t.href}>{t.label}</a> : <span aria-current="page">{t.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="h1">{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5.5rem);
+    border-bottom: 1px solid var(--rule-dark);
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--rule-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule-dark) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent 70%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent 70%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    max-width: calc(var(--max) + var(--gutter) * 2);
+  }
+  .inner > :global(h1) {
+    max-width: 22ch;
+  }
+  .trail ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-on-dark-muted);
+  }
+  .trail li + li::before {
+    content: "/";
+    margin-right: 0.5rem;
+    opacity: 0.5;
+  }
+  .trail a {
+    text-decoration: none;
+  }
+  .trail a:hover {
+    color: var(--text-on-dark);
+  }
+</style>

@@ -1,0 +1,236 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { company, credentials, hasAnyCredential } from "../data/site";
+
+const rows: { label: string; value: string }[] = [];
+if (credentials.uei) rows.push({ label: "Unique Entity ID (UEI)", value: credentials.uei });
+if (credentials.cageCode) rows.push({ label: "CAGE code", value: credentials.cageCode });
+if (credentials.samStatus) rows.push({ label: "SAM.gov registration", value: credentials.samStatus });
+if (credentials.facilityClearance)
+  rows.push({ label: "Facility clearance", value: credentials.facilityClearance });
+if (credentials.smallBusinessStatuses.length)
+  rows.push({ label: "Business status", value: credentials.smallBusinessStatuses.join(", ") });
+
+const audiences = [
+  {
+    title: "Prime contractors",
+    body: "Focused engineering depth for proposal teams and program execution, particularly in data, platform, software, and secure delivery work.",
+  },
+  {
+    title: "Federal acquisition and program offices",
+    body: "A technically grounded, transparent small company. We state our stage, our approach, and our limits plainly.",
+  },
+  {
+    title: "Teaming and technology partners",
+    body: "Complementary capabilities, open interfaces, and shared engineering standards make for durable partnerships.",
+  },
+];
+---
+
+<BaseLayout
+  title="Contracting"
+  description="Information for prime contractors, federal acquisition personnel, and teaming partners interested in working with Darpin."
+>
+  <PageHero
+    eyebrow="Contracting"
+    title="Working with Darpin."
+    lede="Darpin is an emerging company seeking teaming and subcontracting opportunities. This page is for the people who evaluate and select partners."
+  />
+
+  <!-- Audiences -->
+  <section class="section on-light">
+    <div class="container">
+      <div class="split">
+        <div class="stack">
+          <p class="eyebrow">Who this is for</p>
+          <h2 class="h2">Built for the people who select partners.</h2>
+        </div>
+        <ul class="audiences">
+          {
+            audiences.map((a) => (
+              <li>
+                <h3 class="h3">{a.title}</h3>
+                <p>{a.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where we fit -->
+  <section class="section on-dark">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Where we fit</p>
+        <h2 class="h2">Focused engineering for defined scopes.</h2>
+      </div>
+      <div class="stack prose">
+        <p>
+          We are best suited to work where a program needs concentrated technical capability rather
+          than broad staffing: designing a data platform, standing up a reproducible cloud or edge
+          environment, modernizing a specific system, building a secure delivery pipeline, or
+          engineering the infrastructure for an analytics or machine learning workload.
+        </p>
+        <ul class="plain">
+          <li>Data engineering, integration, and interoperability</li>
+          <li>Cloud, container, and edge platform engineering</li>
+          <li>Software and systems engineering and modernization</li>
+          <li>DevSecOps, observability, and reliability engineering</li>
+          <li>MLOps and applied analytics infrastructure</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaming -->
+  <section class="section on-navy">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Teaming &amp; partnerships</p>
+        <h2 class="h2">We welcome legitimate teaming conversations.</h2>
+      </div>
+      <div class="stack prose">
+        <p>
+          If you are a prime preparing a proposal, or a partner with a complementary capability, we
+          would like to talk. Send a short description of the opportunity, the technical scope, and
+          where you see a fit. We respond to every credible inquiry.
+        </p>
+        <p>
+          Please keep first contact unclassified and free of controlled information. We will agree
+          on an appropriate channel before anything sensitive is shared.
+        </p>
+        <p>
+          <a class="btn btn--primary" href="/contact">
+            Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="section on-graphite">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Company information</p>
+        <h2 class="h2">Registrations and credentials.</h2>
+      </div>
+      <div class="stack">
+        {
+          hasAnyCredential ? (
+            <>
+              <dl class="creds">
+                {rows.map((r) => (
+                  <div>
+                    <dt class="mono">{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+                {credentials.primaryNaics.length > 0 && (
+                  <div>
+                    <dt class="mono">NAICS codes</dt>
+                    <dd>
+                      <ul class="plain">
+                        {credentials.primaryNaics.map((n) => (
+                          <li>
+                            <span class="mono">{n.code}</span> {n.title}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </>
+          ) : (
+            <p class="prose">
+              Darpin is an early-stage company. Formal contracting registrations and credentials will
+              be listed here as they are obtained and can be verified. If you need specific
+              information for a teaming or vendor evaluation, please{" "}
+              <a class="inline" href="/contact">
+                contact us
+              </a>
+              .
+            </p>
+          )
+        }
+        {
+          credentials.capabilityStatementUrl && (
+            <p>
+              <a class="link-arrow" href={credentials.capabilityStatementUrl}>
+                Download capability statement <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Evaluating Darpin as a partner?"
+    body={`Write to ${company.email ?? "us"} with your requirement and we will respond.`}
+  />
+</BaseLayout>
+
+<style>
+  .audiences {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-light-strong);
+  }
+  .audiences li {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .audiences p {
+    margin-top: 0.5rem;
+    color: var(--text-on-light-muted);
+    max-width: 52ch;
+  }
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .plain li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule-dark);
+    color: var(--text-on-dark);
+  }
+  .creds {
+    margin: 0;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+  .creds > div {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .creds dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-300);
+  }
+  .creds dd {
+    margin: 0;
+  }
+  @media (min-width: 700px) {
+    .creds > div {
+      grid-template-columns: 14rem 1fr;
+    }
+  }
+  .inline {
+    color: var(--text-on-dark);
+    border-bottom: 1px solid var(--bronze-400);
+    text-decoration: none;
+  }
+</style>

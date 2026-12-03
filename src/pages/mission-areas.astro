@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { missionAreas } from "../data/site";
+---
+
+<BaseLayout
+  title="Mission Areas"
+  description="How Darpin's engineering capabilities apply to defense digital modernization, mission-support systems, data interoperability, operational readiness, resilient infrastructure, logistics and sustainment, and secure information environments."
+>
+  <PageHero
+    eyebrow="Mission Areas"
+    title="Where engineering meets the mission."
+    lede="Technology only matters when it changes how a mission is carried out. For each area below, we describe the challenge, the engineering approach we would apply, and the capabilities involved."
+  />
+
+  <section class="section on-light">
+    <div class="container">
+      <ol class="areas">
+        {
+          missionAreas.map((m, i) => (
+            <li id={m.slug}>
+              <div class="num mono">{String(i + 1).padStart(2, "0")}</div>
+              <div class="title">
+                <h2 class="h2">{m.title}</h2>
+              </div>
+              <dl class="detail">
+                <div>
+                  <dt class="mono">Challenge</dt>
+                  <dd>{m.challenge}</dd>
+                </div>
+                <div>
+                  <dt class="mono">Engineering approach</dt>
+                  <dd>{m.approach}</dd>
+                </div>
+                <div>
+                  <dt class="mono">Relevant capabilities</dt>
+                  <dd>
+                    <ul class="chips">
+                      {m.capabilities.map((c) => (
+                        <li class="tag">{c}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-graphite">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">From capability to outcome</p>
+        <h2 class="h2">Engineering choices have operational consequences.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Reproducible infrastructure shortens the time between a decision and a deployed change.
+          Open interfaces let organizations share data without waiting on a vendor. Observability
+          lets operators distinguish a system fault from an operational event. Documented, tested
+          pipelines let a program prove what it fielded.
+        </p>
+        <p>
+          We treat these links between engineering practice and mission outcome as the reason for the
+          work, and we try to state them precisely rather than in general terms.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Working in one of these areas?"
+    body="We welcome conversations with program offices, prime contractors, and mission partners."
+  />
+</BaseLayout>
+
+<style>
+  .areas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-light-strong);
+  }
+  .areas > li {
+    display: grid;
+    gap: 1.25rem 2rem;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .num {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--bronze-700);
+  }
+  .detail {
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .detail dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-700);
+    margin-bottom: 0.4rem;
+  }
+  .detail dd {
+    margin: 0;
+    color: var(--text-on-light-muted);
+    max-width: 58ch;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 900px) {
+    .areas > li {
+      grid-template-columns: 4rem minmax(0, 4fr) minmax(0, 7fr);
+    }
+  }
+</style>
